@@ -16,8 +16,24 @@ console.log(libro2)
 function addBookToLibrary(){
 
 }*/
+const tdp = document.querySelector("#tdp")
 
- let armario 
+
+const input = document.querySelector("#entradaDePrueba")  
+const boton1 = document.querySelector(".boton")
+function guardarInput(){
+let saveInput = input.value 
+let separation = saveInput.split(",") 
+let libroNuevo = agregarUnLibro(separation[0],separation[1],separation[2])
+creationTr(libroNuevo)
+
+}
+
+boton1.addEventListener("click", guardarInput)
+
+
+
+let armario 
  
 const myLibrary = [];
 
@@ -28,10 +44,12 @@ this.pag = pag,
 this.id = crypto.randomUUID()
 };
 
- 
+
+
 function agregarUnLibro(name,author,pag){
 armario = new Book(name,author,pag)    
   myLibrary.push(armario)
+  return armario
   }
 
 
@@ -42,11 +60,82 @@ agregarUnLibro("La odisea de Homero", "Homero","300")
 
 console.log(myLibrary[2])
 
+
 const prueba2 = document.querySelector(".prueba2")  
 let fila1 = document.querySelectorAll(".fila1")  
-let fila2 = document.querySelectorAll(".fila2")  
-let fila3 = document.querySelectorAll(".fila3")  
 
+
+
+let cell = document.createElement("fila1")
+cell.textContent = "me pica el culini"
+
+let anidar
+
+let firstLap = 0
+let secondLap = 0
+let i 
+
+/*myLibrary.length*/
+function organizadorDeTabla(fila){
+for (let a = firstLap; a < myLibrary.length; a++) {
+
+for ( i = secondLap; i < secondLap+4; i++){  
+ 
+switch (i){  
+case secondLap:
+  fila[i].textContent = myLibrary[a].name
+  break;
+case secondLap+1:
+  fila[i].textContent = myLibrary[a].author
+  break;
+case secondLap+2:
+  fila[i].textContent = myLibrary[a].pag
+  break; 
+case secondLap+3:
+  fila[i].textContent = myLibrary[a].id   
+}
+} 
+secondLap = i 
+} 
+}
+organizadorDeTabla(fila1)
+
+
+console.log(firstLap)
+
+
+
+function creationTr(libro){
+let row1 = document.createElement("tr")
+tdp.appendChild(row1)
+for (let i = 0;i < 4;i++){
+let data = document.createElement("td")
+row1.appendChild(data)
+switch (i){  
+case 0: 
+  data.textContent = libro.name
+  break;
+case 1:
+  data.textContent = libro.author
+  break;
+case 2:
+  data.textContent = libro.pag
+  break; 
+case 3:
+  data.textContent = libro.id   
+}
+
+}
+}
+
+
+
+const mdp = document.querySelector("#mdp")  
+
+
+anidar = document.createElement("h1")
+anidar.textContent = "mi pichulaaaaaaaa"
+mdp.appendChild(anidar)
 
 
 
@@ -54,55 +143,15 @@ let prueba = document.querySelector(".prueba")
 prueba.textContent = "me duele el pitulin"
 
 
-let numeros = 0
-let i 
-function funcionDePrueba(fila){
-for (let a = 0; a < myLibrary.length; a++) {
-
-for ( i = numeros; i < numeros+4; i++){  
- 
-switch (i){  
-case numeros:
-  fila[i].textContent = myLibrary[a].name
-  break;
-case numeros+1:
-  fila[i].textContent = myLibrary[a].author
-  break;
-case numeros+2:
-  fila[i].textContent = myLibrary[a].pag
-  break; 
-case numeros+3:
-  fila[i].textContent = myLibrary[a].id   
-}
-} 
-numeros = i 
-} 
-}
-funcionDePrueba(fila1)
 
 
 
-function melapela(){
-  let a = 0
-  let joto = 0
-for (i = 0; i<joto+3;i++){
- 
-switch (i){  
-case 0:
-  a += 1
-  break;
-case 1:
-  a += 2
-  break;
-case 2:
- a += 3
-  break;  
-}
-}
-console.log(joto+3)  
-return a
-}
-console.log(melapela())
+
+/* INPUT, necesito agregar un input que reciba 3 datos distintos en donde los 2 primeros se tome como texto 
+y el ultimo (pag) se tome como numero, ademas el numero no debe de ser negativo. Una vez hecho esto o se puede hacer antes, es
+hacer que el input tenga un boton que confirme esos datos y que aparezca en la pagina*/ 
+
+
 
 
 /*
